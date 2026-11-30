@@ -2,6 +2,8 @@
 
 Site pessoal e currículo de **Moab Lima**, desenvolvedor full stack.
 
+🔗 **No ar:** [m0abl1-dev.vercel.app](https://m0abl1-dev.vercel.app)
+
 O fundo é um céu de estrelas em canvas que é puxado pelo ponteiro (componente React `GravityStars`) e o resto da página é Blade. Projetos e ferramentas vêm dos repositórios públicos de [github.com/M0abl1](https://github.com/M0abl1).
 
 ---
@@ -99,7 +101,7 @@ Checagem de tipos: `npx tsc --noEmit`. Build de produção: `npm run build` (ger
 
 ## 🚀 Deploy (Vercel)
 
-O site roda na Vercel como função serverless PHP, no mesmo modelo do projeto [doce-encanto](https://github.com/M0abl1/doce-encanto):
+O site roda em [m0abl1-dev.vercel.app](https://m0abl1-dev.vercel.app) como função serverless PHP, no mesmo modelo do projeto [doce-encanto](https://github.com/M0abl1/doce-encanto):
 
 * `api/index.php` é a entrada da função (runtime [`vercel-php`](https://github.com/vercel-community/php)); toda rota que não for estática cai nele.
 * `vercel.json` serve `public/build`, `favicon.ico` e `robots.txt` como arquivos estáticos e aponta os caches do Laravel e as views compiladas para `/tmp`, a única pasta gravável. Sessões ficam em cookie, sem banco de dados.
