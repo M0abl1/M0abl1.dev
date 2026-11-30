@@ -1,27 +1,49 @@
-<div class="bg-white dark:bg-slate-800 shadow-lg rounded-lg overflow-hidden mb-8 transform transition hover:-translate-y-1 duration-300 border border-gray-100 dark:border-slate-700">
-    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-8 text-white">
-        <h1 class="text-3xl md:text-5xl font-bold mb-2 tracking-tight">{{ $dados['nome'] }}</h1>
-        <p class="text-lg md:text-xl opacity-90 font-light border-l-4 border-blue-400 pl-4 mt-2">{{ $dados['cargo'] }}</p>
-        
-        <div class="mt-6 flex flex-wrap gap-4 text-sm opacity-90">
-            <span class="bg-blue-800 bg-opacity-50 px-3 py-1 rounded-full flex items-center">
-                <i class="fas fa-map-marker-alt mr-2"></i> Bahia, Brasil
-            </span>
+<section id="topo" class="mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-center px-5 pb-16 pt-28 md:px-8">
+    <div class="grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
 
-            @if(isset($dados['contato']['telefone']))
-                <a href="tel:{{ preg_replace('/[^0-9]/', '', $dados['contato']['telefone']) }}" class="bg-blue-800 bg-opacity-50 px-3 py-1 rounded-full flex items-center hover:bg-white hover:text-blue-800 transition cursor-pointer focus:outline-none">
-                    <i class="fas fa-phone mr-2"></i> {{ $dados['contato']['telefone'] }}
+        <div data-enter>
+            <p class="eyebrow">{{ $dados['subtitulo'] }}</p>
+
+            <h1 class="mt-6 text-5xl font-semibold leading-[1.02] tracking-tight text-balance sm:text-6xl md:text-7xl">
+                {{ $dados['nome_curto'] }}
+                <span class="block text-muted">{{ $dados['cargo'] }}.</span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+                {{ $dados['chamada'] }}
+            </p>
+
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+                <a href="#projetos" class="btn-primary">
+                    Ver projetos <i class="fas fa-arrow-down text-xs"></i>
                 </a>
-            @endif
+                <a href="https://{{ $dados['contato']['github'] }}" target="_blank" rel="noopener" class="btn-ghost">
+                    <i class="fab fa-github"></i> Abrir o GitHub
+                </a>
+            </div>
         </div>
+
+        <aside data-enter class="panel p-6 md:p-7">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-warm">
+                <i class="fas fa-circle-check mr-2"></i>{{ $dados['pesquisa']['titulo'] }}
+            </p>
+            <p class="mt-3 text-base leading-relaxed text-foreground">
+                {{ $dados['pesquisa']['texto'] }}
+            </p>
+
+            <div class="mt-6 border-t border-border pt-6">
+                <p class="text-sm leading-relaxed text-muted">{{ $dados['resumo'] }}</p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+                <span class="chip"><i class="devicon-laravel-original colored"></i> Laravel</span>
+                <span class="chip"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+                <span class="chip"><i class="devicon-nextjs-plain"></i> Next.js</span>
+                <span class="chip"><i class="devicon-firebase-plain colored"></i> Firebase</span>
+                <span class="chip"><i class="devicon-go-plain colored"></i> Go</span>
+                <span class="chip"><i class="devicon-godot-plain colored"></i> Godot</span>
+            </div>
+        </aside>
+
     </div>
-    
-    <div class="p-8">
-        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center">
-            <i class="fas fa-user-circle mr-3 text-blue-600 dark:text-blue-400"></i> Resumo Profissional
-        </h2>
-        <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg text-justify border-l-4 border-gray-200 dark:border-gray-600 pl-4">
-            {{ $dados['resumo'] }}
-        </p>
-    </div>
-</div>
+</section>

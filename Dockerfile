@@ -1,3 +1,12 @@
+# --- Estágio 1: compila CSS e JS (Tailwind + React/TypeScript) com o Vite ---
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# --- Estágio 2: PHP + Apache ---
 # Usa a imagem oficial do PHP com Apache
 FROM php:8.2-apache
 
@@ -28,6 +37,9 @@ WORKDIR /var/www/html
 
 # Copia os arquivos do projeto
 COPY . .
+
+# Assets compilados pelo Vite (public/build)
+COPY --from=assets /app/public/build ./public/build
 
 # Instala as dependências do Laravel
 RUN composer install --no-dev --optimize-autoloader

@@ -1,38 +1,58 @@
-<div class="space-y-6">
-    <div class="bg-white dark:bg-slate-800 shadow-md rounded-lg p-6 border-t-4 border-blue-500 hover:shadow-xl transition duration-300">
-        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center pb-2 border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-graduation-cap mr-3 text-blue-500"></i> Formação Acadêmica
-        </h3>
-        
-        @foreach($dados['educacao'] as $edu)
-            <div class="relative pl-8 border-l-2 border-blue-100 dark:border-slate-600 pb-8 last:pb-0 group">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 border-4 border-white dark:border-slate-800 group-hover:scale-125 transition duration-300 shadow-sm"></div>
-                <h4 class="text-xl font-bold text-gray-900 dark:text-white">{{ $edu['curso'] }}</h4>
-                <p class="text-gray-600 dark:text-gray-300 font-medium text-lg">{{ $edu['instituicao'] }}</p>
-                <span class="inline-block mt-2 bg-blue-50 dark:bg-slate-700 text-blue-700 dark:text-blue-300 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide border border-blue-100 dark:border-slate-600">
-                    {{ $edu['periodo'] }}
-                </span>
-            </div>
-        @endforeach
-    </div>
+<section id="formacao" class="mx-auto w-full max-w-6xl px-5 py-24 md:px-8">
+    <p class="eyebrow">Formação</p>
+    <h2 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Engenharia, pesquisa e prática</h2>
 
-    <div class="bg-white dark:bg-slate-800 shadow-md rounded-lg p-6 border-t-4 border-purple-500 hover:shadow-xl transition duration-300">
-        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center pb-2 border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-rocket mr-3 text-purple-500"></i> Destaques & Projetos
-        </h3>
-        <ul class="space-y-3">
-            <li class="flex items-start">
-                <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
-                <span class="text-gray-700 dark:text-gray-300">Desenvolvimento de TCC em <strong class="text-purple-700 dark:text-purple-400">Visão Computacional</strong> e acessibilidade.</span>
-            </li>
-            <li class="flex items-start">
-                <i class="fas fa-gamepad text-purple-500 mt-1 mr-3"></i>
-                <span class="text-gray-700 dark:text-gray-300">Game Dev independente utilizando <strong class="text-purple-700 dark:text-purple-400">Godot Engine</strong>.</span>
-            </li>
-            <li class="flex items-start">
-                <i class="fas fa-server text-purple-500 mt-1 mr-3"></i>
-                <span class="text-gray-700 dark:text-gray-300">Containerização com <strong class="text-purple-700 dark:text-purple-400">Docker</strong> e Testes Automatizados.</span>
-            </li>
-        </ul>
+    <div class="mt-12 grid gap-4 lg:grid-cols-2">
+        <div class="panel p-6 md:p-8">
+            <h3 class="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+                <i class="fas fa-graduation-cap mr-2 text-accent"></i> Graduação
+            </h3>
+            @foreach($dados['educacao'] as $edu)
+                <div class="mt-6">
+                    <p class="text-2xl font-semibold tracking-tight">{{ $edu['curso'] }}</p>
+                    <p class="mt-1 text-muted">{{ $edu['instituicao'] }}</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="chip">{{ $edu['periodo'] }}</span>
+                        <span class="chip border-accent/40 text-accent"><i class="fas fa-check text-[10px]"></i> {{ $edu['status'] }}</span>
+                    </div>
+                </div>
+            @endforeach
+
+            <div class="mt-8 border-t border-border pt-6">
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-warm">
+                    <i class="fas fa-circle-check mr-2"></i>{{ $dados['pesquisa']['titulo'] }}
+                </p>
+                <p class="mt-3 leading-relaxed text-foreground">{{ $dados['pesquisa']['texto'] }}</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="chip"><i class="devicon-python-plain colored"></i> Python</span>
+                    <span class="chip"><i class="devicon-opencv-plain colored"></i> OpenCV</span>
+                    <span class="chip"><i class="fas fa-hand text-[11px]"></i> MediaPipe</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel p-6 md:p-8">
+            <h3 class="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+                <i class="fas fa-rocket mr-2 text-warm"></i> Destaques
+            </h3>
+            <ul class="mt-6 space-y-5">
+                <li class="flex gap-4">
+                    <i class="devicon-react-original colored mt-0.5 text-xl"></i>
+                    <span class="text-muted">Sistemas web completos de estoque, ponto, manutenção e finanças, com <strong class="font-medium text-foreground">Firebase</strong>, FastAPI e Laravel.</span>
+                </li>
+                <li class="flex gap-4">
+                    <i class="devicon-godot-plain colored mt-0.5 text-xl"></i>
+                    <span class="text-muted">Jogos independentes com <strong class="font-medium text-foreground">Godot Engine</strong>, como o Jogo do Folclore.</span>
+                </li>
+                <li class="flex gap-4">
+                    <i class="devicon-docker-plain colored mt-0.5 text-xl"></i>
+                    <span class="text-muted">Deploy com <strong class="font-medium text-foreground">Docker</strong>, Cloudflare e Vercel, com CI e releases no GitHub Actions.</span>
+                </li>
+                <li class="flex gap-4">
+                    <i class="devicon-go-plain colored mt-0.5 text-xl"></i>
+                    <span class="text-muted">Ferramentas próprias em <strong class="font-medium text-foreground">Go</strong>, com app Android em Kotlin, e automações em Python.</span>
+                </li>
+            </ul>
+        </div>
     </div>
-</div>
+</section>
