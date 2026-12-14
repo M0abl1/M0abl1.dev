@@ -7,13 +7,38 @@
     <meta name="description" content="{{ $dados['nome_curto'] }}, {{ strtolower($dados['cargo']) }}. {{ $dados['chamada'] }}">
     <meta name="theme-color" content="#0b0e17">
 
-    <meta property="og:type" content="website">
+    @php($siteUrl = rtrim(config('app.url'), '/'))
+    <link rel="canonical" href="{{ $siteUrl }}/">
+    <link rel="icon" href="/favicon.ico">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="m0abl1.dev">
     <meta property="og:title" content="{{ $dados['nome_curto'] }} · {{ $dados['cargo'] }}">
     <meta property="og:description" content="{{ $dados['chamada'] }}">
-    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:url" content="{{ $siteUrl }}/">
+    <meta property="og:image" content="{{ $siteUrl }}/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ $dados['nome_curto'] }} · {{ $dados['cargo'] }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => $dados['nome'],
+            'jobTitle' => $dados['cargo'],
+            'url' => $siteUrl.'/',
+            'sameAs' => [
+                'https://'.$dados['contato']['github'],
+                'https://'.$dados['contato']['linkedin'],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+    </script>
 
     {{-- Tema: escuro por padrão (é onde o céu de estrelas aparece melhor); respeita a escolha salva. --}}
-    <script>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         if (localStorage.theme === 'light') {
             document.documentElement.classList.remove('dark');
         } else {

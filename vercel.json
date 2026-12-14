@@ -2,18 +2,82 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "version": 2,
     "builds": [
-        { "src": "api/index.php", "use": "vercel-php@0.8.0" },
-        { "src": "public/build/**", "use": "@vercel/static" },
-        { "src": "public/favicon.ico", "use": "@vercel/static" },
-        { "src": "public/robots.txt", "use": "@vercel/static" }
+        {
+            "src": "api/index.php",
+            "use": "vercel-php@0.8.0"
+        },
+        {
+            "src": "public/build/**",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "public/favicon.ico",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "public/robots.txt",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "public/og-image.png",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "public/sitemap.xml",
+            "use": "@vercel/static"
+        }
     ],
     "routes": [
-        { "src": "/build/(.*)", "dest": "/public/build/$1", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
-        { "src": "/favicon.ico", "dest": "/public/favicon.ico" },
-        { "src": "/robots.txt", "dest": "/public/robots.txt" },
-        { "src": "/(.*)", "dest": "/api/index.php" }
+        {
+            "src": "/build/(.*)",
+            "dest": "/public/build/$1",
+            "headers": {
+                "Cache-Control": "public, max-age=31536000, immutable",
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/favicon.ico",
+            "dest": "/public/favicon.ico",
+            "headers": {
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/robots.txt",
+            "dest": "/public/robots.txt",
+            "headers": {
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/og-image.png",
+            "dest": "/public/og-image.png",
+            "headers": {
+                "Cache-Control": "public, max-age=86400",
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/sitemap.xml",
+            "dest": "/public/sitemap.xml",
+            "headers": {
+                "Content-Type": "application/xml; charset=utf-8",
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
     ],
     "env": {
+        "APP_URL": "https://m0abl1.dev",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/config.php",

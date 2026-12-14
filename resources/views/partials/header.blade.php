@@ -41,7 +41,7 @@
     </nav>
 </header>
 
-<script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
     (function () {
         var root = document.documentElement;
         var themeToggleBtn = document.getElementById('theme-toggle');
