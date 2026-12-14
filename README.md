@@ -6,6 +6,8 @@ Site pessoal e currículo de **Moab Lima**, desenvolvedor full stack.
 
 🔗 **No ar:** [m0abl1-dev.vercel.app](https://m0abl1-dev.vercel.app)
 
+![Página inicial do m0abl1.dev](docs/screenshot.png)
+
 O fundo é um céu de estrelas em canvas que é puxado pelo ponteiro (componente React `GravityStars`) e o resto da página é Blade. Projetos e ferramentas vêm dos repositórios públicos de [github.com/M0abl1](https://github.com/M0abl1).
 
 ---
