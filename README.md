@@ -1,5 +1,7 @@
 # m0abl1.dev
 
+[![Testes](https://github.com/M0abl1/M0abl1.dev/actions/workflows/tests.yml/badge.svg)](https://github.com/M0abl1/M0abl1.dev/actions/workflows/tests.yml)
+
 Site pessoal e currículo de **Moab Lima**, desenvolvedor full stack.
 
 🔗 **No ar:** [m0abl1-dev.vercel.app](https://m0abl1-dev.vercel.app)
